@@ -13,8 +13,8 @@ const Navbar = () => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
+      smooth: 1.0,
+      speed: 1.2,
       effects: true,
       autoResize: true,
       ignoreMobileResize: true,
@@ -22,6 +22,7 @@ const Navbar = () => {
 
     smoother.scrollTop(0);
     smoother.paused(true);
+    ScrollTrigger.refresh(true);
 
     let links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
@@ -43,14 +44,14 @@ const Navbar = () => {
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          Alan.
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:adsouza978@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          adsouza978@gmail.com
         </a>
         <ul>
           <li>

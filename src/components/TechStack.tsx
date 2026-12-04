@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import {
   BallCollider,
   Physics,
@@ -11,30 +11,77 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+const toolkitItems = [
+  { label: "Meta", sub: "Business Suite", color: "#0668E1" },
+  { label: "Canva", sub: "Design", color: "#00C4CC" },
+  { label: "Figma", sub: "UI & Assets", color: "#A259FF" },
+  { label: "CapCut", sub: "Video Edit", color: "#111111" },
+  { label: "Shopify", sub: "E-Commerce", color: "#95BF47" },
+  { label: "GA4", sub: "Analytics", color: "#F9AB00" },
+  { label: "Hootsuite", sub: "Scheduling", color: "#143059" },
+  { label: "Buffer", sub: "Publishing", color: "#2C4BFF" },
+  { label: "Notion", sub: "Workflows", color: "#191919" },
+  { label: "Slack", sub: "Comms", color: "#4A154B" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+function createToolkitTexture(item: {
+  label: string;
+  sub: string;
+  color: string;
+}) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d")!;
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Subtle accent ring
+  ctx.strokeStyle = item.color;
+  ctx.lineWidth = 14;
+  ctx.beginPath();
+  ctx.arc(256, 256, 170, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Brand badge dot
+  ctx.fillStyle = item.color;
+  ctx.beginPath();
+  ctx.arc(256, 175, 34, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Tool name
+  ctx.fillStyle = "#111111";
+  ctx.font = "bold 54px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(item.label, 256, 265);
+
+  // Subtitle
+  ctx.fillStyle = item.color;
+  ctx.font = "600 28px sans-serif";
+  ctx.fillText(item.sub, 256, 325);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+const textures = toolkitItems.map(createToolkitTexture);
+
+const sphereGeometry = new THREE.SphereGeometry(1, 20, 20);
+
+const spheres = [...Array(18)].map((_, index) => ({
+  scale: [0.85, 1, 0.9, 1.05, 1][index % 5],
+  materialIndex: index % toolkitItems.length,
 }));
 
 type SphereProps = {
   vec?: THREE.Vector3;
   scale: number;
   r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
+  material: THREE.MeshStandardMaterial;
   isActive: boolean;
 };
 
@@ -80,8 +127,6 @@ function SphereGeo({
         args={[0.15 * scale, 0.275 * scale]}
       />
       <mesh
-        castShadow
-        receiveShadow
         scale={scale}
         geometry={sphereGeometry}
         material={material}
@@ -126,74 +171,71 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsActive(entry.isIntersecting);
+      },
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
   const materials = useMemo(() => {
     return textures.map(
       (texture) =>
-        new THREE.MeshPhysicalMaterial({
+        new THREE.MeshStandardMaterial({
           map: texture,
           emissive: "#ffffff",
           emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
+          emissiveIntensity: 0.25,
+          metalness: 0.25,
+          roughness: 0.65,
         })
     );
   }, []);
 
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, []);
+
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack" ref={containerRef}>
+      <h2>My Toolkit</h2>
 
       <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
+        dpr={[1, 1.5]}
+        frameloop={isActive ? "always" : "demand"}
+        gl={{
+          alpha: true,
+          stencil: false,
+          depth: false,
+          antialias: false,
+          powerPreference: "high-performance",
+        }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
+        onCreated={(state) => (state.gl.toneMappingExposure = 1.4)}
         className="tech-canvas"
       >
-        <ambientLight intensity={1} />
+        <ambientLight intensity={1.1} />
         <spotLight
           position={[20, 20, 25]}
           penumbra={1}
           angle={0.2}
           color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
+        <Physics gravity={[0, 0, 0]} paused={!isActive}>
           <Pointer isActive={isActive} />
           {spheres.map((props, i) => (
             <SphereGeo
               key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              scale={props.scale}
+              material={materials[props.materialIndex]}
               isActive={isActive}
             />
           ))}
@@ -203,9 +245,6 @@ const TechStack = () => {
           environmentIntensity={0.5}
           environmentRotation={[0, 4, 2]}
         />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
       </Canvas>
     </div>
   );

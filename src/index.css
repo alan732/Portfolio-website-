@@ -94,6 +94,9 @@ body {
 .techstack {
   width: 100%;
   position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: var(--backgroundColor);
   height: var(--vh);
   margin: auto;
   margin-top: 50px;

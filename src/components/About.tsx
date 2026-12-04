@@ -6,9 +6,12 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          Strategic Social Media Manager and Content Growth Expert with a proven
+          track record of elevating brand presence and driving audience
+          engagement for domestic and international clients. Specializing in
+          organic growth, content strategy, and community management across
+          diverse digital platforms, leveraging data-driven insights to optimize
+          global campaigns and deliver measurable ROI.
         </p>
       </div>
     </div>

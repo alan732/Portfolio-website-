@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08070d"/>
+      <stop offset="100%" stop-color="#141026"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="0.35" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="url(#bg5)"/>
+  <rect width="800" height="450" rx="18" fill="url(#glow5)"/>
+  <rect x="44" y="42" width="712" height="366" rx="14" fill="#100d1a" stroke="#2c2345" stroke-width="1.5"/>
+  <text x="74" y="84" fill="#c481ff" font-family="sans-serif" font-size="13" letter-spacing="2" font-weight="600">INFERNO PARTNERS · UAE REMOTE</text>
+  <text x="74" y="118" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">iGaming Audience &amp; Player Engagement</text>
+  <!-- Engagement ring -->
+  <circle cx="205" cy="255" r="82" fill="none" stroke="#241c38" stroke-width="16"/>
+  <circle cx="205" cy="255" r="82" fill="none" stroke="#c481ff" stroke-width="16" stroke-dasharray="390 515" stroke-linecap="round" transform="rotate(-90 205 255)"/>
+  <text x="205" y="250" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">76%</text>
+  <text x="205" y="274" fill="#adacac" font-family="sans-serif" font-size="12" text-anchor="middle">PLAYER RETENTION</text>
+  <!-- Campaign pillars -->
+  <rect x="340" y="160" width="380" height="58" rx="10" fill="#181326" stroke="#32274f"/>
+  <circle cx="372" cy="189" r="8" fill="#c481ff"/>
+  <text x="396" y="194" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="600">Community &amp; Trend Analysis</text>
+  <rect x="340" y="232" width="380" height="58" rx="10" fill="#181326" stroke="#32274f"/>
+  <circle cx="372" cy="261" r="8" fill="#a855f7"/>
+  <text x="396" y="266" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="600">Promotional Content Campaigns</text>
+  <rect x="340" y="304" width="380" height="58" rx="10" fill="#181326" stroke="#32274f"/>
+  <circle cx="372" cy="333" r="8" fill="#38bdf8"/>
+  <text x="396" y="338" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="600">International Digital Acquisition</text>
+</svg>

@@ -15,43 +15,46 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>E-Commerce Executive & Social Media Specialist</h4>
+                <h5>Patterns LLC (Aug 2025 – Jan 2026)</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>2025</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Managed day-to-day e-commerce operations including product
+              listings, online-store management, order processing, and customer
+              support. Created platform-specific creative assets and conducted
+              product, competitor, and market research.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>iGaming Marketing & Social Media Specialist</h4>
+                <h5>Inferno Partners · Remote — UAE (Feb – Aug 2026)</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>2026</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Worked remotely with a UAE-based iGaming company, supporting
+              content and marketing initiatives for international gaming and
+              betting audiences. Researched gaming trends, audience behavior,
+              and player engagement strategies.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Founder & Digital Marketing Strategist</h4>
+                <h5>Sociallane · Self-Employed (Jan 2026 – Present)</h5>
               </div>
               <h3>NOW</h3>
             </div>
             <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
+              Founded and lead Sociallane, a digital marketing agency helping
+              brands strengthen their online presence. Manage end-to-end agency
+              operations, client acquisition, content systems, and campaigns
+              across gaming/iGaming, e-commerce, fashion, and digital brands.
             </p>
           </div>
         </div>
