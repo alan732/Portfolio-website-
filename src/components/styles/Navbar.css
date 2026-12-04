@@ -11,6 +11,12 @@
   transform: translateX(-50%);
   top: 0;
   z-index: 9999;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 8, 12, 0.92) 0%,
+    rgba(11, 8, 12, 0.55) 70%,
+    transparent 100%
+  );
 }
 .header ul {
   font-size: 12px;

@@ -116,7 +116,8 @@ function SphereGeo({
       linearDamping={0.75}
       angularDamping={0.15}
       friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
+      enabledRotations={[false, false, false]}
+      position={[r(14), r(8) - 10, r(8) - 4]}
       ref={api}
       colliders={false}
     >
@@ -130,7 +131,7 @@ function SphereGeo({
         scale={scale}
         geometry={sphereGeometry}
         material={material}
-        rotation={[0.3, 1, 1]}
+        rotation={[0, -Math.PI / 2, 0]}
       />
     </RigidBody>
   );
