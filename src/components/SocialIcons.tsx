@@ -9,49 +9,80 @@ import HoverLinks from "./HoverLinks";
 
 const SocialIcons = () => {
   useEffect(() => {
-    const social = document.getElementById("social") as HTMLElement;
+    const social = document.getElementById("social");
+    if (!social) return;
 
-    social.querySelectorAll("span").forEach((item) => {
-      const elem = item as HTMLElement;
-      const link = elem.querySelector("a") as HTMLElement;
+    const mediaQuery = window.matchMedia("(min-width: 900px)");
+    const cleanups: Array<() => void> = [];
 
-      const rect = elem.getBoundingClientRect();
-      let mouseX = rect.width / 2;
-      let mouseY = rect.height / 2;
-      let currentX = 0;
-      let currentY = 0;
+    const stopEffects = () => {
+      while (cleanups.length > 0) {
+        const cleanup = cleanups.pop();
+        cleanup?.();
+      }
+    };
 
-      const updatePosition = () => {
-        currentX += (mouseX - currentX) * 0.1;
-        currentY += (mouseY - currentY) * 0.1;
+    const startEffects = () => {
+      stopEffects();
+      if (!mediaQuery.matches) return;
 
-        link.style.setProperty("--siLeft", `${currentX}px`);
-        link.style.setProperty("--siTop", `${currentY}px`);
+      social.querySelectorAll("span").forEach((item) => {
+        const elem = item as HTMLElement;
+        const link = elem.querySelector("a");
+        if (!link) return;
 
-        requestAnimationFrame(updatePosition);
-      };
+        const initialRect = elem.getBoundingClientRect();
+        let mouseX = initialRect.width / 2;
+        let mouseY = initialRect.height / 2;
+        let currentX = mouseX;
+        let currentY = mouseY;
+        let rafId = 0;
+        let active = true;
 
-      const onMouseMove = (e: MouseEvent) => {
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const updatePosition = () => {
+          if (!active) return;
+          currentX += (mouseX - currentX) * 0.1;
+          currentY += (mouseY - currentY) * 0.1;
 
-        if (x < 40 && x > 10 && y < 40 && y > 5) {
-          mouseX = x;
-          mouseY = y;
-        } else {
-          mouseX = rect.width / 2;
-          mouseY = rect.height / 2;
-        }
-      };
+          link.style.setProperty("--siLeft", `${currentX}px`);
+          link.style.setProperty("--siTop", `${currentY}px`);
 
-      document.addEventListener("mousemove", onMouseMove);
+          rafId = requestAnimationFrame(updatePosition);
+        };
 
-      updatePosition();
+        const onMouseMove = (e: MouseEvent) => {
+          const rect = elem.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
 
-      return () => {
-        elem.removeEventListener("mousemove", onMouseMove);
-      };
-    });
+          if (x < 40 && x > 10 && y < 40 && y > 5) {
+            mouseX = x;
+            mouseY = y;
+          } else {
+            mouseX = rect.width / 2;
+            mouseY = rect.height / 2;
+          }
+        };
+
+        document.addEventListener("mousemove", onMouseMove, { passive: true });
+        rafId = requestAnimationFrame(updatePosition);
+
+        cleanups.push(() => {
+          active = false;
+          cancelAnimationFrame(rafId);
+          document.removeEventListener("mousemove", onMouseMove);
+        });
+      });
+    };
+
+    startEffects();
+    const onMediaChange = () => startEffects();
+    mediaQuery.addEventListener("change", onMediaChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", onMediaChange);
+      stopEffects();
+    };
   }, []);
 
   return (
@@ -61,17 +92,28 @@ const SocialIcons = () => {
           <a
             href="https://www.linkedin.com/in/alan-dsouza-554146282"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com" target="_blank">
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FaInstagram />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
+      <a
+        className="resume-button"
+        href="/Alan_Dsouza_Resume.pdf"
+        download="Alan_Dsouza_Resume.pdf"
+        data-cursor="disable"
+        aria-label="Download Alan Dsouza Resume PDF"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

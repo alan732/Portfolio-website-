@@ -22,7 +22,11 @@ const WorkImage = (props: Props) => {
   };
 
   return (
-    <div className="work-image">
+    <div
+      className="work-image"
+      data-parallax-layer="work-image"
+      data-parallax-speed="0.3"
+    >
       <a
         className="work-image-in"
         href={props.link}

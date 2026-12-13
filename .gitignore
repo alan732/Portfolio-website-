@@ -27,3 +27,6 @@ dist-ssr
 backup/
 .env
 .netlify
+__pycache__/
+*.pyc
+.pytest_cache/

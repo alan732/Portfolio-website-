@@ -212,3 +212,36 @@
     height: auto;
   }
 }
+@media only screen and (max-width: 767px) {
+  .work-section {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  .work-section h2 {
+    margin-top: 60px;
+    margin-bottom: 24px;
+    font-size: 40px;
+  }
+  .work-flex {
+    flex-direction: column;
+    margin-left: 0;
+    padding-right: 0;
+    height: auto;
+  }
+  .work-flex::before,
+  .work-flex::after {
+    width: 100%;
+  }
+  .work-flex .work-box:nth-child(even) {
+    flex-direction: column;
+  }
+  .work-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 12px;
+    gap: 24px;
+    border-right: none;
+    border-bottom: 1px solid #363636;
+  }
+}

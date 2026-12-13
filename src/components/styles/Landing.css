@@ -357,3 +357,55 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+/* Parallax wrappers: stacked non-overlapping flex blocks on mobile,
+   overlay inset wrappers on desktop (>= 1025px). */
+.landing-intro-wrap,
+.landing-info-wrap {
+  position: relative;
+  width: 100%;
+  z-index: 9;
+}
+@media screen and (max-width: 1024px) {
+  .landing-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 84px;
+    padding-bottom: 32px;
+    box-sizing: border-box;
+  }
+  .landing-intro-wrap .landing-intro,
+  .landing-info-wrap .landing-info {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+  }
+  .landing-info-wrap .landing-info {
+    text-align: center;
+  }
+  .landing-info-wrap .landing-info h2 {
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+@media screen and (min-width: 1025px) {
+  .landing-intro-wrap,
+  .landing-info-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+.landing-resume {
+  margin-top: 26px;
+  text-align: center;
+  pointer-events: auto;
+}
+@media screen and (min-width: 1025px) {
+  .landing-resume {
+    text-align: left;
+  }
+}

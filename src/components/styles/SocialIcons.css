@@ -3,7 +3,7 @@
   max-width: var(--cMaxWidth);
   width: var(--cWidth);
   bottom: 0;
-  z-index: 99;
+  z-index: 120;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -45,28 +45,49 @@
 }
 .resume-button {
   position: absolute;
-  z-index: 99;
+  z-index: 120;
   display: flex;
-  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   bottom: 85px;
   right: 0;
   width: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background-color: rgba(11, 8, 12, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(194, 164, 255, 0.42);
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
+  letter-spacing: 3px;
+  font-size: 14px;
   line-height: 15px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: #eae5ec;
   cursor: pointer;
-  transition: 0.5s;
+  transition: color 0.3s ease, background-color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
   transform-origin: left bottom;
   transform: translateX(100%) rotateZ(-90deg);
 }
-.resume-button:hover {
-  color: #fff;
+.resume-button:hover,
+.resume-button:focus-visible {
+  color: #ffffff;
+  border-color: var(--accentColor);
+  background-color: rgba(20, 14, 24, 0.94);
+  box-shadow: 0 0 18px rgba(194, 164, 255, 0.25);
+  outline: none;
 }
-div.resume-button span {
-  color: #fff;
+.resume-button:hover .hover-in,
+.resume-button:focus-visible .hover-in {
+  transform: translateY(-100%);
+  color: var(--accentColor);
+}
+.resume-button span {
+  color: inherit;
   font-size: 17px;
   margin-top: -1px;
   display: flex;
@@ -93,11 +114,15 @@ div.resume-button span {
 @media only screen and (min-width: 768px) {
   .resume-button {
     transform: none;
-    font-size: 20px;
+    bottom: 40px;
+    min-height: 44px;
+    padding: 10px 18px;
+    letter-spacing: 3.5px;
+    font-size: 18px;
     line-height: 20px;
   }
-  div.resume-button span {
-    font-size: 23px;
+  .resume-button span {
+    font-size: 21px;
     margin-top: -1.5px;
   }
 }

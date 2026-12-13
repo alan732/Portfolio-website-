@@ -4,7 +4,7 @@ const Career = () => {
   return (
     <div className="career-section section-container">
       <div className="career-container">
-        <h2>
+        <h2 data-parallax-layer="career-title" data-parallax-speed="-0.45">
           My career <span>&</span>
           <br /> experience
         </h2>
@@ -12,7 +12,11 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
+          <div
+            className="career-info-box"
+            data-parallax-layer="career-card-1"
+            data-parallax-speed="0.4"
+          >
             <div className="career-info-in">
               <div className="career-role">
                 <h4>E-Commerce Executive & Social Media Specialist</h4>
@@ -27,7 +31,11 @@ const Career = () => {
               product, competitor, and market research.
             </p>
           </div>
-          <div className="career-info-box">
+          <div
+            className="career-info-box"
+            data-parallax-layer="career-card-2"
+            data-parallax-speed="-0.3"
+          >
             <div className="career-info-in">
               <div className="career-role">
                 <h4>iGaming Marketing & Social Media Specialist</h4>
@@ -42,7 +50,11 @@ const Career = () => {
               and player engagement strategies.
             </p>
           </div>
-          <div className="career-info-box">
+          <div
+            className="career-info-box"
+            data-parallax-layer="career-card-3"
+            data-parallax-speed="0.55"
+          >
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Founder & Digital Marketing Strategist</h4>

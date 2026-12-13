@@ -26,7 +26,11 @@ const WhatIDo = () => {
   }, []);
   return (
     <div className="whatIDO">
-      <div className="what-box">
+      <div
+        className="what-box"
+        data-parallax-layer="whatido-title"
+        data-parallax-speed="-0.55"
+      >
         <h2 className="title">
           W<span className="hat-h2">HAT</span>
           <div>
@@ -34,7 +38,11 @@ const WhatIDo = () => {
           </div>
         </h2>
       </div>
-      <div className="what-box">
+      <div
+        className="what-box"
+        data-parallax-layer="whatido-cards"
+        data-parallax-speed="0.5"
+      >
         <div className="what-box-in">
           <div className="what-border2">
             <svg width="100%">

@@ -136,8 +136,8 @@ export function setAllTimeline() {
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".career-section",
-      start: "top 30%",
-      end: "100% center",
+      start: "top 80%",
+      end: "top 35%",
       scrub: true,
       invalidateOnRefresh: true,
     },
@@ -146,7 +146,7 @@ export function setAllTimeline() {
     .fromTo(
       ".career-timeline",
       { maxHeight: "10%" },
-      { maxHeight: "100%", duration: 0.5 },
+      { maxHeight: "100%", duration: 0.4 },
       0
     )
 
@@ -159,7 +159,7 @@ export function setAllTimeline() {
     .fromTo(
       ".career-info-box",
       { opacity: 0 },
-      { opacity: 1, stagger: 0.1, duration: 0.5 },
+      { opacity: 1, stagger: 0.03, duration: 0.15 },
       0
     )
     .fromTo(

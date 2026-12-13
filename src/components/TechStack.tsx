@@ -95,7 +95,7 @@ function SphereGeo({
   const api = useRef<RapierRigidBody | null>(null);
 
   useFrame((_state, delta) => {
-    if (!isActive) return;
+    if (!isActive || !api.current) return;
     delta = Math.min(0.1, delta);
     const impulse = vec
       .copy(api.current!.translation())
@@ -206,7 +206,9 @@ const TechStack = () => {
 
   return (
     <div className="techstack" ref={containerRef}>
-      <h2>My Toolkit</h2>
+      <h2 data-parallax-layer="techstack-title" data-parallax-speed="-0.55">
+        My Toolkit
+      </h2>
 
       <Canvas
         dpr={[1, 1.5]}
@@ -219,7 +221,10 @@ const TechStack = () => {
           powerPreference: "high-performance",
         }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.4)}
+        onCreated={(state) => {
+          state.gl.toneMappingExposure = 1.4;
+          state.gl.domElement.classList.add("tech-canvas");
+        }}
         className="tech-canvas"
       >
         <ambientLight intensity={1.1} />

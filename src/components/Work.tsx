@@ -47,61 +47,74 @@ const projects = [
 
 const Work = () => {
   useGSAP(() => {
-    let translateX: number = 0;
+    const mm = gsap.matchMedia();
 
-    function setTranslateX() {
-      const box = document.getElementsByClassName("work-box");
-      const container = document.querySelector(".work-container");
-      if (!box.length || !container || !box[0].parentElement) return;
-      const rectLeft = container.getBoundingClientRect().left;
-      const rect = box[0].getBoundingClientRect();
-      const parentWidth = box[0].parentElement.getBoundingClientRect().width;
-      const padding: number =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2 || 0;
-      translateX = Math.max(
-        0,
-        rect.width * box.length - (rectLeft + parentWidth) + padding
-      );
-    }
+    mm.add("(min-width: 768px)", () => {
+      let translateX: number = 0;
 
-    setTranslateX();
+      function setTranslateX() {
+        const box = document.getElementsByClassName("work-box");
+        const container = document.querySelector(".work-container");
+        if (!box.length || !container || !box[0].parentElement) return;
+        const rectLeft = container.getBoundingClientRect().left;
+        const rect = box[0].getBoundingClientRect();
+        const parentWidth = box[0].parentElement.getBoundingClientRect().width;
+        const padding: number =
+          parseInt(window.getComputedStyle(box[0]).padding) / 2 || 0;
+        translateX = Math.max(
+          0,
+          rect.width * box.length - (rectLeft + parentWidth) + padding
+        );
+      }
 
-    let timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: () => {
-          setTranslateX();
-          return `+=${translateX}`;
+      setTranslateX();
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => {
+            setTranslateX();
+            return `+=${translateX}`;
+          },
+          scrub: true,
+          pin: true,
+          pinSpacing: true,
+          invalidateOnRefresh: true,
+          id: "work",
         },
-        scrub: true,
-        pin: true,
-        pinSpacing: true,
-        invalidateOnRefresh: true,
-        id: "work",
-      },
+      });
+
+      timeline.to(".work-flex", {
+        x: () => -translateX,
+        ease: "none",
+      });
+
+      const refreshId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
+      return () => {
+        cancelAnimationFrame(refreshId);
+        timeline.kill();
+        ScrollTrigger.getById("work")?.kill();
+      };
     });
 
-    timeline.to(".work-flex", {
-      x: () => -translateX,
-      ease: "none",
-    });
-
-    const refreshId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    // Clean up (optional, good practice)
     return () => {
-      cancelAnimationFrame(refreshId);
-      timeline.kill();
-      ScrollTrigger.getById("work")?.kill();
+      mm.revert();
     };
   }, []);
   return (
     <div className="work-section" id="work">
+      <div
+        className="work-parallax-bg"
+        data-parallax-layer="work-bg"
+        data-parallax-speed="-0.4"
+        aria-hidden="true"
+      />
       <div className="work-container section-container">
-        <h2>
+        <h2 data-parallax-layer="work-title" data-parallax-speed="-0.3">
           My <span>Work</span>
         </h2>
         <div className="work-flex">

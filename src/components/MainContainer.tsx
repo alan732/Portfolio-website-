@@ -9,6 +9,8 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { initParallax } from "./utils/parallax";
+import "./styles/Parallax.css";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -29,6 +31,13 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, [isDesktopView]);
 
+  useEffect(() => {
+    const cleanupParallax = initParallax();
+    return () => {
+      cleanupParallax();
+    };
+  }, [isDesktopView]);
+
   return (
     <div className="container-main">
       <Cursor />
@@ -38,6 +47,28 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
+            <div className="parallax-backdrop" aria-hidden="true">
+              <div
+                className="parallax-grid"
+                data-parallax-layer="backdrop-grid"
+                data-parallax-speed="-0.35"
+              />
+              <div
+                className="parallax-orb parallax-orb--1"
+                data-parallax-layer="backdrop-orb-1"
+                data-parallax-speed="-0.55"
+              />
+              <div
+                className="parallax-orb parallax-orb--2"
+                data-parallax-layer="backdrop-orb-2"
+                data-parallax-speed="0.45"
+              />
+              <div
+                className="parallax-orb parallax-orb--3"
+                data-parallax-layer="backdrop-orb-3"
+                data-parallax-speed="-0.75"
+              />
+            </div>
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />

@@ -87,3 +87,12 @@
     font-size: 18px;
   }
 }
+.header ul a.navbar-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar-download-icon {
+  font-size: 15px;
+  color: var(--accentColor);
+}

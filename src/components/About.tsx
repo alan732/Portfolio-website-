@@ -3,7 +3,11 @@ import "./styles/About.css";
 const About = () => {
   return (
     <div className="about-section" id="about">
-      <div className="about-me">
+      <div
+        className="about-me"
+        data-parallax-layer="about-card"
+        data-parallax-speed="-0.45"
+      >
         <h3 className="title">About Me</h3>
         <p className="para">
           Strategic Social Media Manager and Content Growth Expert with a proven
